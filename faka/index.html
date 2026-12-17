@@ -165,7 +165,7 @@
                 price: "价格：15元",
             },
             "苹果端&ipad端加速器": {
-                description: "1. lOS系统专用shadowrocket, 稳定速度快，节点已经稳定维护三年！ 无流量限制，部分节点解锁Netflix和ChatGPT！<br>2. 付款后会自动发给你节点、教程（带有小火箭的appleid 由于苹果系统近期升级不稳定暂停共享）<br>3. 具体详情请参照网址：<a href='https://plamdoc.github.io/faka/ios.html' target='_blank'>ios</a><br><strong style='color:#dc2626;font-weight:bold;'>解锁ChatGPT和Gemini使用</strong>",
+                description: "1. lOS系统专用shadowrocket, 稳定速度快，节点已经稳定维护三年！ 无流量限制，部分节点解锁Netflix和ChatGPT！<br>2. 付款后会自动发给你节点、教程<strong style='color:#dc2626;font-weight:bold;'>（带有小火箭的appleid 由于苹果系统近期升级不稳定暂停共享，介意勿拍慎拍）</strong><br>3. 具体详情请参照网址：<a href='https://plamdoc.github.io/faka/ios.html' target='_blank'>ios</a><br><strong style='color:#dc2626;font-weight:bold;'>解锁ChatGPT和Gemini使用</strong>",
                 price: "价格：20元",
             },
             "Win端加速器": {
@@ -357,19 +357,37 @@ confirmButton.addEventListener("click", function () {
         }
 
         // 使用本地轻量弹窗显示订单信息，包括订单编号和支付链接
-        Swal.fire({
-            title: '确认订单',
-            html: `<p>订单编号：${orderNumber}</p><p>商品：${escapeHTML(selectedProduct)}</p><p>${productPrice}</p><p>邮箱：${escapeHTML(userEmail)}</p><p>支付方式：${selectedPayment.value}</p>`,
-            icon: 'info',
-            showCancelButton: true,
-            confirmButtonText: '立即支付',
-            cancelButtonText: '取消',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // 在用户确认支付后，打开带商品参数和价格的支付链接
-                window.open(paymentUrl, "_blank", "noopener,noreferrer");
-            }
-        });
+        function showOrderConfirm() {
+            Swal.fire({
+                title: '确认订单',
+                html: `<p>订单编号：${orderNumber}</p><p>商品：${escapeHTML(selectedProduct)}</p><p>${productPrice}</p><p>邮箱：${escapeHTML(userEmail)}</p><p>支付方式：${selectedPayment.value}</p>`,
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: '立即支付',
+                cancelButtonText: '取消',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // 在用户确认支付后，打开带商品参数和价格的支付链接
+                    window.open(paymentUrl, "_blank", "noopener,noreferrer");
+                }
+            });
+        }
+
+        if (selectedProduct === "苹果端&ipad端加速器") {
+            Swal.fire({
+                title: '重要提醒',
+                html: '<p style="color:#dc2626;font-weight:600;line-height:1.75;">（带有小火箭的appleid 由于苹果系统近期升级不稳定暂停共享，介意勿拍慎拍）</p><p>付款后仅发放节点与教程，确认已知晓并继续下单吗？</p>',
+                showCancelButton: true,
+                confirmButtonText: '已知晓，继续下单',
+                cancelButtonText: '取消',
+            }).then((warnResult) => {
+                if (warnResult.isConfirmed) {
+                    showOrderConfirm();
+                }
+            });
+        } else {
+            showOrderConfirm();
+        }
     } else {
         Swal.fire('请完整填写订单信息', '', 'error');
     }
